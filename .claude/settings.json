@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /Users/hafeez/Documents/0to1 -name \"*pitch*\" -o -name \"*university*\" | head -20)",
+      "Read(//Users/hafeez/Documents/0to1/**)",
+      "Bash(sed -i '' 's/<meta name=\"theme-color\" content=\"#FAFAF7\">/<meta name=\"theme-color\" content=\"#FAFBFC\">/g' *.html)",
+      "Bash(awk '{print $9, $5}')"
+    ],
+    "additionalDirectories": [
+      "/Users/hafeez/Documents/0to1/DolfynAI"
+    ]
+  }
+}

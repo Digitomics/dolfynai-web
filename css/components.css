@@ -1,0 +1,535 @@
+/* DolfynAI Component Styles - Arc, Forms, Navigation */
+
+/* ============================================================
+   TRANSFORMATION ARC
+   ============================================================ */
+.arc-container {
+  position: relative;
+  width: 100%;
+  height: auto;
+  margin: var(--space-2xl) 0;
+}
+
+.arc-svg {
+  width: 100%;
+  height: auto;
+  min-height: 200px;
+  display: block;
+}
+
+.arc-curve {
+  fill: none;
+  stroke: url(#arcGradient);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.arc-animated {
+  animation: arc-draw 1200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes arc-draw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.arc-point {
+  fill: var(--accent-blue);
+  opacity: 0;
+  animation: point-pop 600ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes point-pop {
+  0% {
+    r: 2;
+    opacity: 0;
+  }
+  60% {
+    r: 8;
+    opacity: 1;
+  }
+  100% {
+    r: 6;
+    opacity: 1;
+  }
+}
+
+.arc-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  fill: var(--text-primary);
+  opacity: 0;
+  animation: label-fade 600ms cubic-bezier(0.4, 0, 0.2, 1) 400ms forwards;
+}
+
+@keyframes label-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 251, 252, 0.8);
+  backdrop-filter: blur(12px) saturate(120%);
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-md) 0;
+}
+
+.nav.dark {
+  background: rgba(10, 17, 32, 0.8);
+}
+
+.nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--text-primary);
+  text-decoration: none;
+  flex: none;
+}
+
+.nav-brand img {
+  height: 32px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: all 200ms;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+}
+
+.nav-link.active {
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex: none;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+}
+
+.nav-toggle svg {
+  stroke: var(--text-primary);
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--line);
+    padding: var(--space-lg);
+    gap: var(--space-sm);
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-cta .btn:not(.nav-toggle) {
+    display: none;
+  }
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: clamp(48px, 8vw, 96px) 0 clamp(32px, 6vw, 64px);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    800px 500px at 50% -10%,
+    rgba(0, 217, 247, 0.08),
+    transparent 60%
+  );
+}
+
+.hero .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero h1 {
+  max-width: 20ch;
+  margin-top: var(--space-lg);
+}
+
+.hero .lead {
+  max-width: 60ch;
+  margin: var(--space-lg) auto 0;
+}
+
+.hero-cta {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-2xl);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero-meta {
+  margin-top: var(--space-lg);
+  display: flex;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text-mute);
+}
+
+.hero-meta .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+}
+
+/* ============================================================
+   FORM COMPONENTS
+   ============================================================ */
+.form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-sm);
+  letter-spacing: -0.01em;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  background: var(--bg-primary);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-primary);
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  background: var(--bg-secondary);
+  box-shadow: 0 0 0 4px rgba(13, 95, 217, 0.1);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-input::placeholder {
+  color: var(--text-mute);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+@media (max-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   PROGRESS INDICATOR (Arc-based)
+   ============================================================ */
+.progress-arc {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  margin: var(--space-2xl) 0;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-around;
+  margin-top: var(--space-lg);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.progress-label {
+  color: var(--text-mute);
+  text-align: center;
+  transition: color 300ms;
+}
+
+.progress-label.active {
+  color: var(--accent-blue);
+}
+
+.progress-label.completed {
+  color: var(--accent-success);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--text-primary);
+  color: #C5CCDB;
+  padding: var(--space-3xl) 0 var(--space-lg);
+  margin-top: 0;
+}
+
+.footer .wrap {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: var(--space-2xl);
+  margin-bottom: var(--space-2xl);
+  padding-bottom: var(--space-2xl);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.footer-brand img {
+  height: 32px;
+}
+
+.footer-tagline {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--accent-cyan);
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.footer-col h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8A96B0;
+  margin-bottom: var(--space-lg);
+  font-weight: 600;
+}
+
+.footer-col a {
+  display: block;
+  color: #C5CCDB;
+  font-size: 14px;
+  margin-bottom: var(--space-md);
+  text-decoration: none;
+  transition: color 200ms;
+}
+
+.footer-col a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-size: 13px;
+  color: #6B7E9C;
+}
+
+@media (max-width: 1024px) {
+  .footer .wrap {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   DARK BAND SECTIONS
+   ============================================================ */
+.dark-band {
+  background: linear-gradient(160deg, var(--text-primary), #0F1E3A);
+  border-radius: var(--radius-xl);
+  padding: clamp(40px, 5vw, 64px);
+  position: relative;
+  overflow: hidden;
+  color: #E8EEF7;
+}
+
+.dark-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px 300px at 100% 0,
+    rgba(0, 217, 247, 0.12),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.dark-band h2,
+.dark-band h3 {
+  color: #fff;
+}
+
+.dark-band .lead {
+  color: #AEC0DA;
+}
+
+/* ============================================================
+   SPLIT LAYOUT
+   ============================================================ */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+
+.split.reverse {
+  grid-template-columns: 1fr 1fr;
+}
+
+.split-visual {
+  background: linear-gradient(160deg, var(--text-primary), #0F1E3A);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+
+.split-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    500px 250px at 70% 20%,
+    rgba(0, 217, 247, 0.15),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.split-content {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1024px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .split.reverse {
+    grid-template-columns: 1fr;
+  }
+}
